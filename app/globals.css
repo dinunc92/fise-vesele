@@ -1,26 +1,56 @@
+/* Tailwind v4 */
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===== Site background: turcoaz + mov, spectaculos, “de vară” ===== */
+html, body { height: 100%; }
+body.site-bg{
+  min-height: 100%;
+
+  /* straturi: puncte → blob-uri colorate → conic swirl → gradient de bază */
+  background:
+    radial-gradient(#67e8f94d 1px, transparent 1px),                /* puncte turcoaz */
+    radial-gradient(#c4b5fd4d 1px, transparent 1px),                /* puncte mov */
+    radial-gradient(closest-side at 12% 18%, #22d3ee66 0 280px, transparent 300px),
+    radial-gradient(closest-side at 88% 15%, #8b5cf666 0 300px, transparent 320px),
+    radial-gradient(closest-side at 84% 85%, #22d3ee4d 0 280px, transparent 300px),
+    radial-gradient(closest-side at 16% 82%, #8b5cf64d 0 260px, transparent 280px),
+    conic-gradient(from 210deg at 50% 30%, #22d3ee1f, #8b5cf61f, #22d3ee1f),
+    linear-gradient(180deg, #ecfeff 0%, #f5f3ff 40%, #eff6ff 100%);
+
+  background-size:
+    32px 32px, 32px 32px,         /* puncte */
+    1400px 1400px, 1400px 1400px, /* blob 1–2 */
+    1400px 1400px, 1400px 1400px, /* blob 3–4 */
+    auto,                         /* conic */
+    auto;                         /* linear */
+
+  background-position:
+    0 0, 16px 16px, /* offset pentru puncte */
+    0 0, 0 0, 0 0, 0 0,  /* blob-uri */
+    0 0, 0 0;           /* conic + linear */
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* ===== utilitare pe care le folosește UI-ul ===== */
+.container { max-width: 1200px; }
+a { text-underline-offset: 2px; }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+.card { background:#fff; border-radius:1rem; border:1px solid #e5e7eb; }
+.card:hover { box-shadow:0 6px 24px rgba(0,0,0,.06); }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+/* Animații (meniu mobil/overlay + toast + bump) */
+@keyframes fadeIn { from {opacity:0} to {opacity:1} }
+@keyframes slideIn { from { transform:translateX(100%) } to { transform:translateX(0) } }
+.animate-fadeIn { animation: fadeIn .2s ease-out both; }
+.animate-slideIn { animation: slideIn .25s ease-out both; }
+
+@keyframes toastIn { from { opacity:0; transform: translateY(-4px) } to { opacity:1; transform: translateY(0) } }
+.toast-enter { animation: toastIn .25s ease-out both; }
+
+@keyframes bump { 0%{transform:scale(1)} 30%{transform:scale(1.15)} 100%{transform:scale(1)} }
+.bump { animation: bump .35s ease-out; }
+
+/* (opțional) scrollbar discret */
+*::-webkit-scrollbar{height:10px;width:10px}
+*::-webkit-scrollbar-track{background:transparent}
+*::-webkit-scrollbar-thumb{background:#d4d4d8;border-radius:9999px;border:2px solid transparent;background-clip:padding-box}
+*::-webkit-scrollbar-thumb:hover{background:#a1a1aa}
